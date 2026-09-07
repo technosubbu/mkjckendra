@@ -1,0 +1,157 @@
+body {font-family: Arial, Helvetica, sans-serif;}
+form {
+margin-top:5%;
+margin-left:35%;
+margin-right:35%;
+border: 3px solid #121fea;/* 121fea */ /* #f1f1f1 */
+border-radius:10px;
+width:30%;
+}
+
+input[type=text]{
+  width: 100%;
+  padding: 12px 20px;
+  
+  display: inline-block;
+  border: 1px solid black;
+  border-radius:4px;
+  box-sizing: border-box;
+}
+input[type=password]
+{
+ width: 100%;
+  padding: 12px 20px;
+  
+  display: inline-block;
+  border: 1px solid black;
+  border-radius:4px;
+  box-sizing: border-box;	
+} 
+
+select
+{
+ width: 100%;
+  padding: 12px 20px;
+  
+  display: inline-block;
+  border: 1px solid black;
+  border-radius:4px;
+  box-sizing: border-box;	
+} 
+
+button {
+	
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.cancelbtn {
+  width: auto;
+  padding: 10px 18px;
+  background-color: #f44336;
+}
+
+.imgcontainer {
+  text-align: center;
+  margin: 24px 0 12px 0;
+}
+
+img .avatar {
+  
+  border-radius: 50%;
+}
+
+.container {
+  padding: 18px;
+}
+
+span .psw {
+  float: right;
+  padding-top: 16px;
+}
+img
+{
+   border: 2px #121fea solid;
+    
+   padding: 0px 0px 0px 0px;
+   -webkit-animation: animate-fade-in 1000ms ease-in 0ms infinite normal forwards;
+   -moz-animation: animate-fade-in 1000ms ease-in 0ms infinite normal forwards;
+   animation: animate-fade-in 1000ms ease-in 0ms infinite normal forwards;
+   left: 0;
+   top: 0;
+   width: 50%;
+  /*  height: 100%; */
+}
+/* Change styles for span and cancel button on extra small screens */
+@media screen and (max-width: 300px) {
+  span.psw {
+     display: block;
+     float: none;
+  }
+  .cancelbtn {
+     width: 100%;
+  }
+}
+/* .input-icons i
+{
+	position:absolute;
+}
+.input-icons
+{
+	width:100%;
+	margin-botton:10px;
+}
+.icon
+{
+	padding-top: 25px;
+	min-width:50px;
+	text-align:center;
+}
+.input-field
+{
+	width:100%;
+	padding:10px;
+	text-align:center;
+} */
+/* Container that forces buttons onto the same line */
+.button-group {
+  display: flex;
+  gap: 12px;          /* Adds clean spacing between the two buttons */
+  margin: 16px 0 8px; /* Adds spacing above and below the button row */
+  width: 80%;
+}
+
+/* Base style for BOTH buttons */
+.button-group button {
+  flex: 1;            /* Forces both buttons to take up equal (50/50) width */
+  color: white;
+  padding: 8px 8px;
+  border: none;
+  border-radius: 4px; /* Optional: rounds corners to match your input fields */
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Hover state for both buttons */
+.button-group button:hover {
+  opacity: 0.8;
+}
+
+/* Red color for Reset */
+.cancelbtn {
+  background-color: #f44336;
+}
+
+/* Green color for Sign-Up */
+.signupbtn {
+  background-color: #4CAF50;
+}
