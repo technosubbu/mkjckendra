@@ -18,3 +18,4 @@ CREATE TABLE schedule_events (
     createdat DATETIME,
     FOREIGN KEY (schid) REFERENCES scheduletype(schid) ON DELETE CASCADE
 );
+
