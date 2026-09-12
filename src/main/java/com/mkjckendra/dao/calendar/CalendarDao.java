@@ -232,45 +232,29 @@ public class CalendarDao extends BaseDAO {
 	 * SCHEDULE TYPE ============================================================
 	 */
 	public CalendarBean insertScheduleType(Connection con, CalendarBean bean) throws SQLException {
-
+		System.out.println("this is the username dao"+bean.getUsername());
 		PreparedStatement ps = null;
 		ResultSet rs = null;
-
-		String sql = "INSERT INTO scheduletype " + "(typename, description, status, createdat) "
-				+ "VALUES (?, ?, ?, NOW())";
-
+		String sql = "INSERT INTO scheduletype " + "(typename, description, status, createdat,username) "
+				+ "VALUES (?, ?, ?, NOW(),?)";
 		try {
-
 			log.info("CalendarDao : Schedule type insert started. typename={}", bean.getTypename());
-
 			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-
 			ps.setString(1, bean.getTypename());
-
 			ps.setString(2, bean.getDescription());
-
 			ps.setString(3, bean.getStatus());
-
+			ps.setString(4, bean.getUsername());
 			int rows = ps.executeUpdate();
-
 			if (rows > 0) {
-
 				rs = ps.getGeneratedKeys();
-
 				if (rs.next()) {
-
 					bean.setSchid(rs.getString(1));
-
 					log.info("Schedule type inserted successfully. schid={}", bean.getSchid());
 				}
-
 				return bean;
 			}
-
 			return null;
-
 		} finally {
-
 			close(rs);
 			close(ps);
 		}
@@ -286,31 +270,23 @@ public class CalendarDao extends BaseDAO {
 		ResultSet rs = null;
 
 		String sql = "INSERT INTO schedule_events " + "(schid, title, targetaudi, startdate, enddate, "
-				+ "starttime, endtime, description, status, createdat) " + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+				+ "starttime, endtime, description, status, createdat,username) " + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(),?)";
 
 		try {
 
 			log.info("CalendarDao : Schedule event insert started. title={}", bean.getTitle());
 
 			ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-
 			ps.setString(1, bean.getSchid());
-
 			ps.setString(2, bean.getTitle());
-
 			ps.setString(3, bean.getTargetaudi());
-
 			ps.setString(4, bean.getStartdate());
-
 			ps.setString(5, bean.getEnddate());
-
 			ps.setString(6, bean.getStarttime());
-
 			ps.setString(7, bean.getEndtime());
-
 			ps.setString(8, bean.getDescription());
-
 			ps.setString(9, bean.getStatus());
+			ps.setString(10, bean.getUsername());
 
 			int rows = ps.executeUpdate();
 

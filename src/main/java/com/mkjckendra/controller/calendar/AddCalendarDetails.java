@@ -36,18 +36,11 @@ public class AddCalendarDetails extends HttpServlet {
         RequestDispatcher dispatcher =
                 request.getRequestDispatcher(JSP_PATH);
 
-        HttpSession session =
-                request.getSession(false);
-
-        String username = "unknown";
-
-        if (session != null
-                && session.getAttribute("username") != null) {
-
-            username =
-                    (String) session.getAttribute("username");
-        }
-
+        HttpSession sessionobj=request.getSession(false);
+        String settedusername=(sessionobj!=null)?
+        		(String)sessionobj.getAttribute("username")
+        		:"unknownUser";
+        System.out.println("calen user "+settedusername);
         try {
 
             /*
@@ -202,8 +195,8 @@ public class AddCalendarDetails extends HttpServlet {
 
             bean.setCreatedat(
                     null);
-
-
+            bean.setUsername(settedusername);
+            System.out.println("username "+settedusername);
             /*
              * ==============================================
              * SERVICE

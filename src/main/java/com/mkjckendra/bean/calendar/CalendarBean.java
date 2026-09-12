@@ -18,7 +18,7 @@ public class CalendarBean {
     private String typestatus;
     private String typecreatedat;
     private String place;
-    
+    private String username;
     
     
 	public String getPlace() {
@@ -116,6 +116,12 @@ public class CalendarBean {
 	}
 	public void setTypecreatedat(String typecreatedat) {
 		this.typecreatedat = typecreatedat;
+	}
+	public String getUsername() {
+		return username;
+	}
+	public void setUsername(String username) {
+		this.username = username;
 	}
        
 }
